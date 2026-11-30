@@ -111,3 +111,13 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
      (fala intacta; pausas inseridas de `src/receita/roteiro.json` com som ambiente granular; efeitos a −20 dB)
   5) `npx remotion render src/index.ts ReceitaFala saida/receita_fala_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
 - Encaixes, zooms, anéis e brilhos em `src/receita/mockups.ts` (tempos do vídeo final). Sem legendas nem música.
+
+## "Vó, agora não" (pHarma Online) — `src/vo`
+
+- Em `public/vo/` (fora do git): `original.mp4` (áudio mestre). Usa as gravações já borradas de `public/receita/` (mesmos arquivos).
+- Logo: `python scripts/vo-logo.py public/pharma/logo-pharmaonline.png public/vo/logo-transparente.png` (fundo #1E2782 recortado;
+  nas cenas vai num selo azul-marinho arredondado, porque as letras brancas somem na sala clara).
+- Áudio: `python scripts/vo-audio.py public/vo/original.mp4 src/vo/roteiro.json src/vo/efeitos.json public/vo/audio-final.wav`
+  (pausas +1,2 s em 16,75 e +1,0 s em 22,25; fala intacta; efeitos a −20 dB, incluindo clique de câmera em "foto").
+- Final: `npx remotion render src/index.ts VoAgoraNao saida/vo_agora_nao_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
+- Encaixes, selos e tela final em `src/vo/encaixes.ts` e `src/vo/Vo.tsx` (reaproveita o `Celular` de `src/receita/Receita.tsx`).

@@ -78,7 +78,7 @@ const Destaques: React.FC<{ m: Mockup; t: number; s: number }> = ({ m, t, s }) =
 );
 
 // celular flutuante: moldura escura fina, cantos arredondados, sombra suave; entra/sai deslizando (ease-in-out)
-const Celular: React.FC<{ m: Mockup; t: number }> = ({ m, t }) => {
+export const Celular: React.FC<{ m: Mockup; t: number }> = ({ m, t }) => {
   const r = REC[m.rec];
   const B = 10, W = m.largura - 2 * B, H = W * (r.h / r.w);
   const s = W / r.w;

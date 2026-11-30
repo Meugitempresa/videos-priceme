@@ -1,0 +1,12 @@
+{
+ "_nota": "Linha do tempo do vídeo final. 'orig' = trecho do vídeo principal sem alteração; 'pausa' = pausa inserida entre falas (imagem segurada com zoom lento, som ambiente da cena, trechos 'amb' sem fala); 'final' = tela de divulgação (só efeitos).",
+ "segmentos": [
+  {"tipo": "orig", "de": 0.0, "ate": 16.75},
+  {"tipo": "pausa", "dur": 1.2, "quadro": 16.75, "amb": [[16.60, 16.84], [12.62, 12.86]]},
+  {"tipo": "orig", "de": 16.75, "ate": 22.25},
+  {"tipo": "pausa", "dur": 1.0, "quadro": 22.25, "amb": [[17.45, 18.20]]},
+  {"tipo": "orig", "de": 22.25, "ate": 40.20},
+  {"tipo": "pausa", "dur": 0.4, "quadro": 40.20, "amb": [[35.66, 36.02]], "fim": true},
+  {"tipo": "final", "dur": 6.0}
+ ]
+}
