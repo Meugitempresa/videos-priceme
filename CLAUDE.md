@@ -99,3 +99,15 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
   4) `npx remotion render src/index.ts EstadioPharmaOnline out/estadio-legendado.mp4 --codec=h264 --crf=16 --x264-preset=slow --muted`
   5) `ffmpeg -i out/estadio-legendado.mp4 -i public/estadio/original.mp4 -map 0:v -map 1:a -c copy -movflags +faststart out/estadio-pharmaonline-final.mp4` (áudio original intacto)
 - Legendas em `src/estadio/blocos.json` (Parakeet +0,1 s; palavra a palavra; "Farma Online" falado → "pHarma Online").
+
+## Receita que fala (pHarma Online) — `src/receita`
+
+- Em `public/receita/` (fora do git): `original.mp4` (vídeo principal, áudio mestre), `gravacao-simulado.mp4`, `gravacao-etapas.mp4`.
+- 1) `OMP_THREAD_LIMIT=1 python scripts/receita-ocr.py <gravacao> src/receita/ocr-<nome>.json` (tesseract por, quadro a quadro)
+  2) `python scripts/receita-borrar.py <gravacao> src/receita/ocr-<nome>.json public/receita/<nome>-borrada.mp4 src/receita/regioes-<nome>.json`
+     (preços sem o "R$", "20" do desconto, "em poucos minutos", ativo, "Elen Gomes - 002"; propaga pela rolagem; lanczos 2x)
+  3) `python scripts/receita-conferir.py public/receita/<nome>-borrada.mp4` (novo OCR: tem de dar 0 quadros com algo legível)
+  4) `python scripts/receita-audio.py public/receita/original.mp4 src/receita/efeitos.json public/receita/audio-final.wav`
+     (fala intacta; pausas inseridas de `src/receita/roteiro.json` com som ambiente granular; efeitos a −20 dB)
+  5) `npx remotion render src/index.ts ReceitaFala saida/receita_fala_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
+- Encaixes, zooms, anéis e brilhos em `src/receita/mockups.ts` (tempos do vídeo final). Sem legendas nem música.

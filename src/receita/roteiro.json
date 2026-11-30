@@ -1,0 +1,79 @@
+{
+ "_nota": "Linha do tempo do vídeo final. 'orig' = trecho do vídeo principal (imagem e som originais); 'pausa' = pausa inserida entre falas: imagem segurada no quadro 'quadro' (s do original) com zoom lento, som ambiente da própria cena (trechos 'amb', sem fala). 'fim' = segura a imagem e faz fade-out.",
+ "segmentos": [
+  {
+   "tipo": "orig",
+   "de": 0.0,
+   "ate": 10.75
+  },
+  {
+   "tipo": "pausa",
+   "dur": 2.0,
+   "quadro": 10.75,
+   "amb": [
+    [
+     7.76,
+     8.06
+    ],
+    [
+     10.7,
+     10.97
+    ]
+   ]
+  },
+  {
+   "tipo": "orig",
+   "de": 10.75,
+   "ate": 18.5
+  },
+  {
+   "tipo": "pausa",
+   "dur": 1.0,
+   "quadro": 18.5,
+   "amb": [
+    [
+     17.26,
+     17.46
+    ]
+   ]
+  },
+  {
+   "tipo": "orig",
+   "de": 18.5,
+   "ate": 22.4
+  },
+  {
+   "tipo": "pausa",
+   "dur": 0.3,
+   "quadro": 22.4,
+   "amb": [
+    [
+     22.4,
+     22.78
+    ]
+   ]
+  },
+  {
+   "tipo": "orig",
+   "de": 22.4,
+   "ate": 35.45
+  },
+  {
+   "tipo": "pausa",
+   "dur": 0.45,
+   "quadro": 35.45,
+   "amb": [
+    [
+     22.4,
+     22.78
+    ],
+    [
+     31.12,
+     31.5
+    ]
+   ],
+   "fim": true
+  }
+ ],
+ "fade_final": 0.4
+}

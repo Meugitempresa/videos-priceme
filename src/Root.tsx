@@ -7,6 +7,7 @@ import { DURACAO_TUTORIAL, Tutorial } from "./tutorial/Tutorial";
 import { DURACAO_TUTORIAL2, Tutorial2 } from "./tutorial2/Tutorial2";
 import { DURACAO_INSTALACAO, Instalacao } from "./instalacao/Instalacao";
 import { DURACAO_ESTADIO, Estadio } from "./estadio/Estadio";
+import { DURACAO_RECEITA, Receita } from "./receita/Receita";
 import { TestePriceMe } from "./TestePriceMe";
 
 export const RemotionRoot: React.FC = () => {
@@ -64,6 +65,14 @@ export const RemotionRoot: React.FC = () => {
         id="EstadioPharmaOnline"
         component={Estadio}
         durationInFrames={DURACAO_ESTADIO}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ReceitaFala"
+        component={Receita}
+        durationInFrames={DURACAO_RECEITA}
         fps={30}
         width={1080}
         height={1920}
