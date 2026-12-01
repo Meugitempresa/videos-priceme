@@ -118,6 +118,7 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
 - Logo: `python scripts/vo-logo.py public/pharma/logo-pharmaonline.png public/vo/logo-transparente.png` (fundo #1E2782 recortado;
   nas cenas vai num selo azul-marinho arredondado, porque as letras brancas somem na sala clara).
 - Áudio: `python scripts/vo-audio.py public/vo/original.mp4 src/vo/roteiro.json src/vo/efeitos.json public/vo/audio-final.wav`
-  (pausas +1,2 s em 16,75 e +1,0 s em 22,25; fala intacta; efeitos a −20 dB, incluindo clique de câmera em "foto").
+  (pausas +1,2 s em 16,75 e +1,0 s em 22,25; fala intacta; efeitos a −20 dB, incluindo clique de câmera em "foto" e "ting" na piscadela em 41,53 s).
+- Sem logo na abertura (pedido da cliente); o logo aparece só no pop de "Farma Online" e na tela final.
 - Final: `npx remotion render src/index.ts VoAgoraNao saida/vo_agora_nao_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
 - Encaixes, selos e tela final em `src/vo/encaixes.ts` e `src/vo/Vo.tsx` (reaproveita o `Celular` de `src/receita/Receita.tsx`).

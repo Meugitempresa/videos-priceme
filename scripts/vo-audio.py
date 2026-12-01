@@ -54,7 +54,12 @@ def clique(d=0.05):
     n = S(d); t = np.arange(n) / SR; return norm(ruido_banda(n, 2500, 0.6) * env(t, 0.0005, 0.008), S(0.012))
 def camera(d=0.22):  # obturador: dois estalos curtos
     n = S(d); w = np.zeros(n); c = clique(); w[:len(c)] += c; i = S(0.09); w[i:i + len(c)] += 0.8 * c; return w
-SONS = {"whoosh": (whoosh, 1.0), "plim": (plim, 0.8), "toque": (toque, 0.6), "pop": (pop, 0.9),
+def piscada(d=0.42):  # "ting" brilhante e curto (duas notas altas), sincronizado com o olho fechando
+    t = np.arange(S(d)) / SR
+    a1 = np.sin(2 * np.pi * 2093 * t) * env(t, 0.002, 0.09)
+    t2 = np.clip(t - 0.07, 0, None); a2 = np.where(t >= 0.07, np.sin(2 * np.pi * 3136 * t2) * env(t2 + 1e-9, 0.002, 0.12), 0)
+    return norm(a1 + 0.8 * a2, S(0.12))
+SONS = {"piscada": (piscada, 0.9), "whoosh": (whoosh, 1.0), "plim": (plim, 0.8), "toque": (toque, 0.6), "pop": (pop, 0.9),
         "tecla": (tecla, 0.45), "clique": (clique, 0.8), "camera": (camera, 1.0)}
 for e in json.load(open(efx)):
     fn, k = SONS[e["som"]]; w = fn() * alvo * k; i = S(e["t"])

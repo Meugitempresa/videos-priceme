@@ -37,8 +37,7 @@ export const MOCKUPS: Mockup[] = [
 ];
 // selos do logo durante as cenas (logo transparente num selo azul-marinho arredondado; longe das bordas)
 export const SELOS = [
-  { de: 0.10, ate: 4.42, x: 815, y: 300, largura: 205, tipo: "suave" as const }, // A) abertura
-  { de: 32.86, ate: 34.50, x: 845, y: 250, largura: 175, tipo: "pop" as const }, // E) "Farma Online"
+  { de: 32.86, ate: 34.50, x: 845, y: 250, largura: 175, tipo: "pop" as "pop" | "suave" }, // E) "Farma Online"
 ];
 export const BRILHO_ORGULHO = { t: 35.95, dur: 0.7, x: 860, y: 300 }; // F) cena 8, ao lado do rosto do neto
 export const FIM_CENAS = 42.40; // fim da piscadela (40,20 do original); depois segura 0,4 s e entra a tela final
@@ -46,11 +45,11 @@ export const INICIO_FINAL = 42.80;
 export const ENDERECO = "orcpharm.app/pharmaonline";
 const teclas = Array.from({ length: ENDERECO.length }, (_, i) => ({ t: INICIO_FINAL + 1.0 + i * (1.2 / ENDERECO.length), som: "tecla" }));
 export const EFEITOS = [
-  { t: 0.12, som: "pop" },
   { t: 13.03, som: "whoosh" }, { t: 13.40, som: "toque" }, { t: 13.98, som: "camera" }, { t: 15.35, som: "toque" },
   { t: 16.15, som: "toque" }, { t: 17.38, som: "toque" }, { t: 17.62, som: "whoosh" },
   { t: 21.68, som: "whoosh" }, { t: 22.15, som: "plim" }, { t: 22.50, som: "plim" }, { t: 22.85, som: "whoosh" },
   { t: 32.86, som: "pop" }, { t: 35.98, som: "plim" },
+  { t: 41.53, som: "piscada" }, // piscadela: olho fecha em 39,30–39,33 do original (+2,2 s das pausas)
   { t: INICIO_FINAL + 0.40, som: "whoosh" }, ...teclas, { t: INICIO_FINAL + 2.35, som: "clique" },
   { t: INICIO_FINAL + 2.80, som: "whoosh" }, { t: INICIO_FINAL + 3.00, som: "pop" },
 ];
