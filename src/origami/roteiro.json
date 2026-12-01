@@ -1,0 +1,17 @@
+{
+ "_nota": "Linha do tempo do vídeo final. 'orig' = vídeo principal (base com as telas já substituídas); 'pausa' = quadro segurado com zoom lento; 'final' = tela final copiada de tela-final.mp4 (quadros 0..167, sem alteração).",
+ "segmentos": [
+  {"tipo": "orig", "de": 0.0, "ate": 26.0},
+  {"tipo": "pausa", "dur": 1.5, "quadro": 25.96, "amb": [[25.3, 25.95]]},
+  {"tipo": "orig", "de": 26.0, "ate": 30.80},
+  {"tipo": "pausa", "dur": 0.9, "quadro": 30.80, "amb": [[30.45, 30.80]], "fim": true},
+  {"tipo": "final", "dur": 5.6}
+ ],
+ "narracao": [
+  {"de": 0.00, "ate": 5.03, "em": 3.60},
+  {"de": 5.84, "ate": 8.56, "em": 18.00},
+  {"de": 9.28, "ate": 13.01, "em": 21.32},
+  {"de": 13.88, "ate": 18.52, "em": 33.50}
+ ],
+ "plim": [26.25, 26.70]
+}

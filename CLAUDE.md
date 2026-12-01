@@ -122,3 +122,16 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
 - Sem logo na abertura (pedido da cliente); o logo aparece só no pop de "Farma Online" e na tela final.
 - Final: `npx remotion render src/index.ts VoAgoraNao saida/vo_agora_nao_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
 - Encaixes, selos e tela final em `src/vo/encaixes.ts` e `src/vo/Vo.tsx` (reaproveita o `Celular` de `src/receita/Receita.tsx`).
+
+## Origami (pHarma Online, animação 3D + narração) — `src/origami`
+
+- Em `public/origami/` (fora do git): `original.mp4`, `narracao.mp3` (ElevenLabs, 4 trechos), `gravacao-farmacia.mp4`,
+  `tela-final.mp4` (tela final enviada pela cliente, copiada sem alteração). Gravações do app: as borradas de `public/receita/`.
+- 1) `python scripts/origami-telas.py <quadros> 0 103 640 700 src/origami/tela-celular.json` e `... 518 614 540 1100 src/origami/tela-monitor.json`
+  2) OCR + `python scripts/origami-borrar-farmacia.py public/origami/gravacao-farmacia.mp4 src/origami/ocr-farmacia.json public/origami/farmacia-borrada.mp4`
+     (conferência: `PROIBIDO=... python scripts/receita-conferir.py`)
+  3) `python scripts/origami-telas-compor.py public/origami/original.mp4 src/origami/telas.json public/origami/base.mp4` (telas do clipe 1 e do monitor do clipe 6)
+  4) `python scripts/origami-audio.py public/origami/original.mp4 public/origami/narracao.mp3 public/origami/tela-final.mp4 mix.wav -1.1`
+     e `ffmpeg -i mix.wav -af "volume=5.6dB,alimiter=limit=0.80:level=disabled" public/origami/audio-final.wav` (−15 LUFS, pico < −1 dBTP)
+  5) `npx remotion render src/index.ts Origami saida/origami_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
+- No clipe 8 o celular está de costas: a gravação de etapas entra como celular flutuante ao lado (24,6–27,3 s).

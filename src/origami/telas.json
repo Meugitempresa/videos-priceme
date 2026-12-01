@@ -1,0 +1,142 @@
+{
+ "_nota": "Encaixe das gravações (já borradas) nas telas lisas. Tempos em segundos do vídeo principal; q = quadro da gravação (30 fps); recorte em px da gravação borrada; anéis em px da gravação, pulsam uma vez.",
+ "celular": {
+  "arquivo": "public/receita/simulado-borrada.mp4",
+  "q0": 0,
+  "q1": 103,
+  "cantos": "src/origami/tela-celular.json",
+  "trechos": [
+   {
+    "t0": 0.0,
+    "t1": 1.2,
+    "r0": 186,
+    "r1": 222,
+    "recorte": [
+     28,
+     0,
+     627,
+     1352
+    ]
+   },
+   {
+    "t0": 1.2,
+    "t1": 2.3,
+    "r0": 285,
+    "r1": 318,
+    "recorte": [
+     28,
+     0,
+     627,
+     1352
+    ]
+   },
+   {
+    "t0": 2.3,
+    "t1": 3.47,
+    "r0": 330,
+    "r1": 365,
+    "recorte": [
+     28,
+     0,
+     627,
+     1352
+    ]
+   }
+  ],
+  "aneis": [
+   {
+    "t": 0.4,
+    "x": 184,
+    "y": 874,
+    "w": 360,
+    "h": 52
+   },
+   {
+    "t": 1.4,
+    "x": 102,
+    "y": 386,
+    "w": 80,
+    "h": 68
+   }
+  ]
+ },
+ "monitor": {
+  "arquivo": "public/origami/farmacia-borrada.mp4",
+  "q0": 518,
+  "q1": 614,
+  "cantos": "src/origami/tela-monitor.json",
+  "aspecto": 1.6,
+  "trechos": [
+   {
+    "t0": 17.27,
+    "t1": 17.8,
+    "r0": 100,
+    "r1": 100,
+    "recorte": [
+     240,
+     40,
+     1000,
+     625
+    ]
+   },
+   {
+    "t0": 17.8,
+    "t1": 19.07,
+    "r0": 100,
+    "r1": 138,
+    "recorte": [
+     240,
+     40,
+     1000,
+     625
+    ],
+    "recorte_fim": [
+     520,
+     40,
+     1000,
+     625
+    ]
+   },
+   {
+    "t0": 19.07,
+    "t1": 20.1,
+    "r0": 287,
+    "r1": 320,
+    "recorte": [
+     600,
+     170,
+     640,
+     400
+    ]
+   },
+   {
+    "t0": 20.1,
+    "t1": 20.5,
+    "r0": 320,
+    "r1": 332,
+    "recorte": [
+     600,
+     170,
+     640,
+     400
+    ]
+   }
+  ],
+  "aneis": [
+   {
+    "t": 18.9,
+    "x": 1130,
+    "y": 293,
+    "w": 160,
+    "h": 46
+   },
+   {
+    "t": 20.1,
+    "x": 775,
+    "y": 482,
+    "w": 34,
+    "h": 34
+   }
+  ]
+ }
+}

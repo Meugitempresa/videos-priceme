@@ -6,7 +6,7 @@ os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 from concurrent.futures import ProcessPoolExecutor
 import cv2, pytesseract
 
-PROIBIDO = re.compile(r"\d+[,.]\d{2}|20\s*%|poucos|minutos|VITAMIN|ASC[ÓO]RB|ÁCIDO|ACIDO|Elen|Gomes|002", re.I)
+PROIBIDO = re.compile(os.environ.get("PROIBIDO", r"\d+[,.]\d{2}|20\s*%|poucos|minutos|VITAMIN|ASC[ÓO]RB|ÁCIDO|ACIDO|Elen|Gomes|002"), re.I)
 
 def ver(args):
     n, f = args
@@ -24,4 +24,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex: res = list(ex.map(ver, fr, chunksize=4))
     ruins = [(n, b) for n, b, _ in res if b]
     print("quadros:", len(fr), "| com algo legível:", len(ruins), "| total de 'R$' lidos:", sum(r for _, _, r in res))
+    from collections import Counter
+    print("lidos:", Counter(w for _, b in ruins for w in b).most_common(20))
     for n, b in ruins[:60]: print(n, b)
