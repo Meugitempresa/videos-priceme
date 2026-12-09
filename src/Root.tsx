@@ -10,6 +10,8 @@ import { DURACAO_ESTADIO, Estadio } from "./estadio/Estadio";
 import { DURACAO_RECEITA, Receita } from "./receita/Receita";
 import { DURACAO_VO, Vo } from "./vo/Vo";
 import { DURACAO_ORIGAMI, Origami } from "./origami/Origami";
+import { DURACAO_TELA_APP, DURACAO_TELA_FORM, DURACAO_V1, TelaAppAvulsa, TelaFormularioAvulsa, Video1 } from "./lancamento/Video1";
+import { DURACAO_V2, Video2 } from "./lancamento/Video2";
 import { TestePriceMe } from "./TestePriceMe";
 
 export const RemotionRoot: React.FC = () => {
@@ -91,6 +93,38 @@ export const RemotionRoot: React.FC = () => {
         id="Origami"
         component={Origami}
         durationInFrames={DURACAO_ORIGAMI}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LancamentoVideo1"
+        component={Video1}
+        durationInFrames={DURACAO_V1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TelaFormulario"
+        component={TelaFormularioAvulsa}
+        durationInFrames={DURACAO_TELA_FORM}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TelaApp"
+        component={TelaAppAvulsa}
+        durationInFrames={DURACAO_TELA_APP}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LancamentoVideo2"
+        component={Video2}
+        durationInFrames={DURACAO_V2}
         fps={30}
         width={1080}
         height={1920}

@@ -1,0 +1,88 @@
+{
+ "_nota": "Vídeo 2: áudio original inteiro (falas), sem alteração; efeitos e sons das telas finais.",
+ "total": 55.8,
+ "narracao": [],
+ "ambiente": [
+  {
+   "de": 0,
+   "ate": 44.437,
+   "em": 0,
+   "fator": 1.0,
+   "db": 0
+  }
+ ],
+ "efeitos": [
+  {
+   "t": 4.42,
+   "som": "pop"
+  },
+  {
+   "t": 4.5,
+   "som": "brilho"
+  },
+  {
+   "t": 8.0,
+   "som": "whoosh"
+  },
+  {
+   "t": 11.58,
+   "som": "whoosh"
+  },
+  {
+   "t": 12.0,
+   "som": "toque"
+  },
+  {
+   "t": 12.8,
+   "som": "toque"
+  },
+  {
+   "t": 13.9,
+   "som": "toque"
+  },
+  {
+   "t": 14.25,
+   "som": "whoosh"
+  },
+  {
+   "t": 24.55,
+   "som": "toque"
+  },
+  {
+   "t": 25.85,
+   "som": "plim"
+  },
+  {
+   "t": 29.5,
+   "som": "whoosh"
+  },
+  {
+   "t": 32.05,
+   "som": "plim"
+  },
+  {
+   "t": 32.55,
+   "som": "plim"
+  },
+  {
+   "t": 33.75,
+   "som": "whoosh"
+  },
+  {
+   "t": 34.0,
+   "som": "whoosh"
+  },
+  {
+   "t": 35.3,
+   "som": "brilho"
+  },
+  {
+   "t": 40.7,
+   "som": "whoosh"
+  },
+  {
+   "t": 44.4,
+   "som": "whoosh"
+  }
+ ]
+}

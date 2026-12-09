@@ -1,0 +1,26 @@
+{
+ "_nota": "Vídeo 1: tempos no vídeo final (s). narracao: trecho do MP3 (de/ate, cortes nos silêncios com 0,1 s de folga) e onde entra. ambiente: trechos do áudio original do vídeo (só efeitos, sem fala), esticados no mesmo fator da imagem (atempo, sem mudar o tom).",
+ "total": 41.1,
+ "narracao": [
+  {"de": 0.00, "ate": 4.16, "em": 0.30},
+  {"de": 4.83, "ate": 10.12, "em": 5.00},
+  {"de": 10.75, "ate": 13.83, "em": 10.80},
+  {"de": 14.25, "ate": 20.02, "em": 14.60},
+  {"de": 20.51, "ate": 26.39, "em": 21.30},
+  {"de": 26.89, "ate": 31.40, "em": 30.40}
+ ],
+ "ambiente": [
+  {"de": 0.0, "ate": 4.0333, "em": 0.0, "fator": 0.86},
+  {"de": 4.0333, "ate": 12.1, "em": 4.633, "fator": 0.84},
+  {"de": 12.1, "ate": 14.6, "em": 14.2, "fator": 0.922},
+  {"de": 14.6, "ate": 16.1333, "em": 16.867, "fator": 1.0},
+  {"de": 16.1333, "ate": 20.1667, "em": 20.8, "fator": 0.75}
+ ],
+ "efeitos": [
+  {"t": 4.05, "som": "whoosh"}, {"t": 4.55, "som": "brilho"},
+  {"t": 10.85, "som": "plim"}, {"t": 11.5, "som": "plim"}, {"t": 12.45, "som": "plim"}, {"t": 13.25, "som": "plim"},
+  {"t": 17.35, "som": "brilho"}, {"t": 17.45, "som": "pop"}, {"t": 18.65, "som": "whoosh_leve"},
+  {"t": 20.5, "som": "whoosh"}, {"t": 23.5, "som": "toque"}, {"t": 27.8, "som": "toque"}, {"t": 28.2, "som": "plim"},
+  {"t": 29.65, "som": "whoosh"}
+ ]
+}

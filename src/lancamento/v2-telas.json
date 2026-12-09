@@ -1,0 +1,127 @@
+{
+ "_nota": "Vídeo 2: formulário do sorteio na tela do celular da vovó (fala 1) e o sistema da farmácia no monitor (fala 6). Tempos em s do vídeo; r = quadro da gravação.",
+ "celular": {
+  "arquivo": "public/lancamento/form-sorteio-tela45.mp4",
+  "q0": 0,
+  "q1": 241,
+  "cantos": "src/lancamento/v2-tela-celular.json",
+  "trechos": [
+   {
+    "t0": 0.0,
+    "t1": 2.6,
+    "r0": 0,
+    "r1": 36,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 2.6,
+    "t1": 5.4,
+    "r0": 132,
+    "r1": 192,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 5.4,
+    "t1": 8.07,
+    "r0": 198,
+    "r1": 258,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   }
+  ],
+  "aneis": []
+ },
+ "monitor": {
+  "arquivo": "public/origami/farmacia-borrada.mp4",
+  "q0": 706,
+  "q1": 802,
+  "cantos": "src/lancamento/v2-tela-monitor.json",
+  "aspecto": 1.6,
+  "trechos": [
+   {
+    "t0": 23.53,
+    "t1": 23.9,
+    "r0": 100,
+    "r1": 100,
+    "recorte": [
+     240,
+     40,
+     1000,
+     625
+    ]
+   },
+   {
+    "t0": 23.9,
+    "t1": 24.72,
+    "r0": 100,
+    "r1": 138,
+    "recorte": [
+     240,
+     40,
+     1000,
+     625
+    ],
+    "recorte_fim": [
+     520,
+     40,
+     1000,
+     625
+    ]
+   },
+   {
+    "t0": 24.72,
+    "t1": 26.45,
+    "r0": 287,
+    "r1": 338,
+    "recorte": [
+     600,
+     170,
+     640,
+     400
+    ]
+   },
+   {
+    "t0": 26.45,
+    "t1": 26.8,
+    "r0": 338,
+    "r1": 338,
+    "recorte": [
+     600,
+     170,
+     640,
+     400
+    ]
+   }
+  ],
+  "aneis": [
+   {
+    "t": 24.55,
+    "x": 1130,
+    "y": 293,
+    "w": 160,
+    "h": 46
+   },
+   {
+    "t": 25.85,
+    "x": 775,
+    "y": 482,
+    "w": 34,
+    "h": 34
+   }
+  ]
+ }
+}

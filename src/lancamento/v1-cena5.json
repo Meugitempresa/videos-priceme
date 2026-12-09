@@ -1,0 +1,12 @@
+{
+ "_nota": "Vídeo 1, cena 5 (no vídeo final de 20,8 a 29,6 s): D.mp4 (cena 5 em 0,75x, 159 quadros) + continuação com zoom lento a partir do último quadro. Tempos em s do vídeo final; rec = gravação limpa; t de/ate da gravação em s.",
+ "inicio": 20.8, "dur": 8.8,
+ "trechos": [
+  {"t0": 20.80, "t1": 23.00, "rec": "sorteio", "de": 0.00, "ate": 1.20},
+  {"t0": 23.00, "t1": 24.40, "rec": "sorteio", "de": 4.50, "ate": 5.90},
+  {"t0": 24.40, "t1": 27.30, "rec": "sorteio", "de": 12.20, "ate": 15.10},
+  {"t0": 27.30, "t1": 28.10, "rec": "enviar", "de": 9.50, "ate": 10.30},
+  {"t0": 28.10, "t1": 29.60, "rec": "enviar", "de": 13.95, "ate": 15.45}
+ ],
+ "zoom": [[20.8, 1.0], [25.55, 1.0], [26.15, 1.14], [29.6, 1.24]]
+}
