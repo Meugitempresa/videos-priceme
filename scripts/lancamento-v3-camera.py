@@ -1,4 +1,4 @@
-"""Vídeo 3: movimentos de câmera "embutidos" na base (v3-base.mp4 -> v3-base-cam.mp4).
+"""Vídeos 3 e 5 (parâmetros abaixo pelo nome do arquivo de saída). Vídeo 3: movimentos de câmera "embutidos" na base (v3-base.mp4 -> v3-base-cam.mp4).
 - fala 3 (quadros 272–416): panorâmica para a esquerda: a imagem desliza dx para a direita (ease 10,75–11,45 s);
   a faixa nova à esquerda continua a cena pela borda (replicação da borda) e recebe o mesmo desfoque de fundo.
   A air fryer (Remotion) fica sobre essa faixa.
@@ -8,6 +8,7 @@ import subprocess, sys
 import cv2, numpy as np
 
 src, out = sys.argv[1:3]; W, H = 1080, 1920; FPS = 30; DX = 400
+V5 = 'v5' in out  # vídeo 5: só o recuo, a partir de 20,3 s (quadro 609), origem no canto direito, altura da mesa
 ez = lambda p: p * p * (3 - 2 * p)
 cl = lambda v: min(max(v, 0.0), 1.0)
 cap = cv2.VideoCapture(src)
@@ -19,11 +20,11 @@ while True:
     if not ok: break
     t = n / FPS
     A = None
-    if 272 <= n <= 416:
+    if not V5 and 272 <= n <= 416:
         dx = DX * ez(cl((t - 10.75) / 0.7))
         if dx > 0.5: A = np.float32([[1, 0, dx], [0, 1, 0]])
-    elif n >= 658:
-        s = 1 - 0.22 * ez(cl((t - 21.98) / 0.62))
+    elif n >= (609 if V5 else 658):
+        s = 1 - 0.22 * ez(cl((t - (20.3 if V5 else 21.98)) / 0.62))
         if s < 0.999: A = np.float32([[s, 0, (1 - s) * 1080], [0, s, (1 - s) * 1200]])
     if A is not None:
         g = cv2.warpAffine(f, A, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)

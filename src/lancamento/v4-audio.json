@@ -1,0 +1,48 @@
+{
+ "_nota": "Vídeo 4: áudio original inteiro, sem alteração; efeitos e telas finais.",
+ "total": 42.95,
+ "narracao": [],
+ "ambiente": [
+  {
+   "de": 0,
+   "ate": 31.573,
+   "em": 0,
+   "fator": 1.0,
+   "db": 0
+  }
+ ],
+ "efeitos": [
+  {
+   "t": 10.3,
+   "som": "plim"
+  },
+  {
+   "t": 17.35,
+   "som": "brilho"
+  },
+  {
+   "t": 17.45,
+   "som": "pop"
+  },
+  {
+   "t": 22.55,
+   "som": "whoosh"
+  },
+  {
+   "t": 24.6,
+   "som": "whoosh_leve"
+  },
+  {
+   "t": 28.7,
+   "som": "pop"
+  },
+  {
+   "t": 28.72,
+   "som": "whoosh"
+  },
+  {
+   "t": 31.55,
+   "som": "whoosh"
+  }
+ ]
+}

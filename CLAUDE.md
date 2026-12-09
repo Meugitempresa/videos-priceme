@@ -135,3 +135,14 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
      e `ffmpeg -i mix.wav -af "volume=5.6dB,alimiter=limit=0.80:level=disabled" public/origami/audio-final.wav` (−15 LUFS, pico < −1 dBTP)
   5) `npx remotion render src/index.ts Origami saida/origami_editado.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
 - No clipe 8 o celular está de costas: a gravação de etapas entra como celular flutuante ao lado (24,6–27,3 s).
+
+## Lançamento pHarma Online (5 vídeos do sorteio da Air Fryer) — `src/lancamento`
+
+- Em `public/lancamento/` (fora do git): `video_1..5.mp4`, `video_1.mp3` (narração do vídeo 1), `form-sorteio.mp4`, `form-enviar.mp4`.
+  Air fryer: `airfryer-frente.png` e `airfryer-tres-quartos.png` (fotos da cliente, fundo removido com rembg u2net — `scripts/lancamento-airfryer.py`).
+- Formulário: OCR (`scripts/receita-ocr.py`) + `scripts/lancamento-limpar-form.py` (remove o botão "Pedir acesso de edição" reconstruindo
+  a página a partir de outros quadros, remove a etiqueta "440px × 678px", borra o e-mail).
+- Variáveis em `src/lancamento/marca.ts`; link do formulário is.gd/sorteiopharma (QR em `public/lancamento/qr-formulario.png`).
+  Pedido da cliente: a tela do formulário NÃO leva certificado, regulamento nem data do sorteio (ela põe depois, à mão).
+- Telas finais, air fryer, selos e fundo animado em `src/lancamento/comum.tsx` (iguais nos 5). Áudio: `scripts/lancamento-audio.py <vN-audio.json> ...`.
+- Composições `LancamentoVideo1..5`, `TelaFormulario`, `TelaApp`; saídas em `saida/lancamento_videoN.mp4`, `saida/tela_formulario.mp4`, `saida/tela_app.mp4`.

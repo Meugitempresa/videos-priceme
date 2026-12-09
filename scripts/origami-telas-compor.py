@@ -51,7 +51,9 @@ def tela_rec(c, rec, t):
     return f
 
 def compoe(f, c, rec, n):
-    t = n / FPS; q = cantos(c, n); im = tela_rec(c, rec, t).astype(np.float32)
+    t = n / FPS
+    if str(n) not in json.load(open(c["cantos"])) : return f  # sem tela visível neste quadro (aparelho inclinado)
+    q = cantos(c, n); im = tela_rec(c, rec, t).astype(np.float32)
     im = im * np.array([0.93, 0.97, 1.0]) * 0.97 + 6  # tom levemente quente (BGR) e menos branco
     im = im + cv2.GaussianBlur(im, (0, 0), 6) * 0.06  # brilho de tela acesa
     im = np.clip(im, 0, 255).astype(np.uint8)
@@ -64,6 +66,8 @@ def compoe(f, c, rec, n):
     lisa = cv2.morphologyEx(lisa, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     lisa = cv2.morphologyEx(lisa, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     a = cv2.GaussianBlur(lisa.astype(np.float32), (0, 0), 1.2)[..., None]
+    if "fade" in c:  # entrada/saída suaves da gravação na tela: [t_in0, t_in1, t_out0, t_out1]
+        a0, a1, b0, b1 = c["fade"]; a = a * min(max((t - a0) / (a1 - a0), 0), 1) * (1 - min(max((t - b0) / (b1 - b0), 0), 1))
     return (f * (1 - a) + warp * a).astype(np.uint8)
 
 recs = {k: le(c["arquivo"]) for k, c in CFG.items() if not k.startswith("_")}

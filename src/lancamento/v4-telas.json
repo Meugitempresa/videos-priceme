@@ -1,0 +1,30 @@
+{
+ "_nota": "Vídeo 4: tela inicial do app (nome da conta borrado) no celular do marido durante a fala 4 (10,26–13,5 s).",
+ "celular": {
+  "arquivo": "public/receita/simulado-borrada.mp4",
+  "q0": 290,
+  "q1": 432,
+  "cantos": "src/lancamento/v4-tela.json",
+  "fade": [
+   9.95,
+   10.3,
+   14.0,
+   14.35
+  ],
+  "trechos": [
+   {
+    "t0": 9.9,
+    "t1": 14.4,
+    "r0": 0,
+    "r1": 17,
+    "recorte": [
+     24,
+     0,
+     635,
+     1352
+    ]
+   }
+  ],
+  "aneis": []
+ }
+}
