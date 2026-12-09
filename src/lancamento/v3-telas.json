@@ -1,0 +1,89 @@
+{
+ "_nota": "Vídeo 3: formulário do sorteio na tela do celular (cena 4, quadros 418–657). Celular parado: cantos medianos.",
+ "celular": {
+  "arquivo": "public/lancamento/form-sorteio-tela45.mp4",
+  "q0": 418,
+  "q1": 566,
+  "cantos": "src/lancamento/v3-tela.json",
+  "trechos": [
+   {
+    "t0": 13.93,
+    "t1": 15.4,
+    "r0": 0,
+    "r1": 20,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 15.4,
+    "t1": 16.9,
+    "r0": 198,
+    "r1": 238,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 16.9,
+    "t1": 18.9,
+    "r0": 380,
+    "r1": 440,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   }
+  ],
+  "aneis": []
+ },
+ "enviar": {
+  "arquivo": "public/lancamento/form-enviar-tela45.mp4",
+  "q0": 567,
+  "q1": 657,
+  "cantos": "src/lancamento/v3-tela.json",
+  "trechos": [
+   {
+    "t0": 18.9,
+    "t1": 19.6,
+    "r0": 290,
+    "r1": 310,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 19.6,
+    "t1": 21.93,
+    "r0": 418,
+    "r1": 480,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   }
+  ],
+  "aneis": [
+   {
+    "t": 19.4,
+    "x": 49,
+    "y": 685,
+    "w": 90,
+    "h": 46
+   }
+  ]
+ }
+}

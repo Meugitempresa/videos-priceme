@@ -27,12 +27,12 @@ export const FundoMarca: React.FC<{ t: number }> = ({ t }) => (
 // air fryer (fotos aprovadas, sem alteração): flutua, faixa de luz passando, faíscas, sombra suave.
 // vista: 0 = frente, 1 = três quartos (troca com um leve "giro")
 export const AirFryer: React.FC<{ t: number; x: number; y: number; largura: number; t0: number; vista?: (t: number) => number;
-  entrada?: "pop" | "sobe"; brilho?: number; sombra?: boolean }> = ({ t, x, y, largura, t0, vista, entrada = "pop", brilho = 1, sombra = true }) => {
+  entrada?: "pop" | "sobe" | "fixa"; brilho?: number; sombra?: boolean; filtro?: string }> = ({ t, x, y, largura, t0, vista, entrada = "pop", brilho = 1, sombra = true, filtro }) => {
   if (t < t0 - 0.05) return null;
   const k = t - t0;
-  const e = entrada === "pop" ? pop(t, t0, 0.5) : 0.55 + 0.45 * Easing.out(Easing.cubic)(Math.min(1, k / 0.9));
+  const e = entrada === "fixa" ? 1 : entrada === "pop" ? pop(t, t0, 0.5) : 0.55 + 0.45 * Easing.out(Easing.cubic)(Math.min(1, k / 0.9));
   const sobe = entrada === "sobe" ? (1 - Easing.out(Easing.cubic)(Math.min(1, k / 0.9))) * 220 : 0;
-  const op = suave(t, t0, t0 + (entrada === "pop" ? 0.15 : 0.5));
+  const op = entrada === "fixa" ? 1 : suave(t, t0, t0 + (entrada === "pop" ? 0.15 : 0.5));
   const flut = 9 * Math.sin(k * 1.8);
   const v = vista ? vista(t) : 0;
   const vv = Math.min(1, Math.max(0, v));
@@ -55,7 +55,7 @@ export const AirFryer: React.FC<{ t: number; x: number; y: number; largura: numb
         background: `radial-gradient(closest-side, rgba(255,220,250,0.85), rgba(248,17,239,0.25) 55%, rgba(248,17,239,0) 100%)`, filter: "blur(30px)" }} />
       {sombra ? <div style={{ position: "absolute", left: "12%", bottom: -26 - flut, width: "76%", height: 46, borderRadius: 999,
         background: "rgba(0,0,0,0.45)", filter: "blur(16px)", transform: `scale(${1 - flut / 120})` }} /> : null}
-      <div style={{ position: "absolute", inset: 0, transform: `scaleX(${giro})` }}>
+      <div style={{ position: "absolute", inset: 0, transform: `scaleX(${giro})`, filter: filtro }}>
         {troca < 1 ? foto("frente", 1) : null}
         {troca > 0 ? foto("tres-quartos", troca) : null}
       </div>

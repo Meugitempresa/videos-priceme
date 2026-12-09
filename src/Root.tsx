@@ -12,6 +12,7 @@ import { DURACAO_VO, Vo } from "./vo/Vo";
 import { DURACAO_ORIGAMI, Origami } from "./origami/Origami";
 import { DURACAO_TELA_APP, DURACAO_TELA_FORM, DURACAO_V1, TelaAppAvulsa, TelaFormularioAvulsa, Video1 } from "./lancamento/Video1";
 import { DURACAO_V2, Video2 } from "./lancamento/Video2";
+import { DURACAO_V3, Video3 } from "./lancamento/Video3";
 import { TestePriceMe } from "./TestePriceMe";
 
 export const RemotionRoot: React.FC = () => {
@@ -125,6 +126,14 @@ export const RemotionRoot: React.FC = () => {
         id="LancamentoVideo2"
         component={Video2}
         durationInFrames={DURACAO_V2}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LancamentoVideo3"
+        component={Video3}
+        durationInFrames={DURACAO_V3}
         fps={30}
         width={1080}
         height={1920}
