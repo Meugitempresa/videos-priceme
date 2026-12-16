@@ -31,3 +31,5 @@ public/origami/*.wav
 public/lancamento/*.mp4
 public/lancamento/*.wav
 public/lancamento/*.mp3
+public/lancamento/v1/
+__pycache__/
