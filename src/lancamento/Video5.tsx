@@ -6,7 +6,7 @@ import { AirFryer, DUR_TELA_APP, DUR_TELA_FORM, Faiscas, Selo, suave, TelaApp, T
 import { MAGENTA, MARINHO } from "./marca";
 
 // Vídeo 5 "O presente esperando o dono": chuva de interrogações, air fryer saindo da caixa, celular flutuante
-// com o formulário, recuo de câmera (v5-base-cam.mp4) para a air fryer ficar sobre a mesa ao lado da caixa.
+// com o formulário; na fala 6 a air fryer fica em primeiro plano sobre a mesa, à esquerda da caixa (sem recuo de câmera).
 const FPS = 30;
 const T_FIM = 24.95, T_FORM = T_FIM + 0.4, T_APP = T_FORM + DUR_TELA_FORM, T_TOTAL = T_APP + DUR_TELA_APP;
 export const DURACAO_V5 = Math.round(T_TOTAL * FPS);
@@ -54,7 +54,7 @@ export const Video5: React.FC = () => {
     <AbsoluteFill style={{ background: "#000" }}>
       {t < T_FORM ? (
         <AbsoluteFill style={{ filter: dis > 0 ? `blur(${dis * 18}px) brightness(${1 - 0.45 * dis})` : undefined }}>
-          <AbsoluteFill><Freeze frame={q}><OffthreadVideo src={staticFile("lancamento/v5-base-cam.mp4")} muted /></Freeze></AbsoluteFill>
+          <AbsoluteFill><Freeze frame={q}><OffthreadVideo src={staticFile("lancamento/video_5.mp4")} muted /></Freeze></AbsoluteFill>
           <Chuva t={t} />
           {t > 9.3 && t < 12.2 ? (
             <AbsoluteFill style={{ opacity: 1 - suave(t, 11.85, 12.1) }}>
@@ -64,7 +64,7 @@ export const Video5: React.FC = () => {
               <div style={{ position: "absolute", left: 300, top: 120, width: 640, height: 640 }}><Faiscas t={t} w={640} h={640} n={18} cor="#FFF2C9" /></div>
             </AbsoluteFill>
           ) : null}
-          {t >= 20.5 ? <AirFryer t={t} x={255} y={1240} largura={420} t0={20.85} entrada="pop" filtro={QUENTE} /> : null}
+          {t >= 20.5 ? <AirFryer t={t} x={235} y={1515} largura={430} t0={20.85} entrada="pop" filtro={QUENTE} /> : null}
           <Celular m={MF} t={t} /><SeloMock m={MF} t={t} />
           <Celular m={MF2} t={t} /><SeloMock m={MF2} t={t} />
         </AbsoluteFill>

@@ -1,0 +1,32 @@
+{
+ "_nota": "V\u00eddeo 1, cena 1 (A.mp4, c\u00e2mera lenta): tela inicial do app no celular que acende (s\u00f3 a partir do quadro 24).",
+ "celular": {
+  "arquivo": "public/receita/simulado-borrada.mp4",
+  "q0": 0,
+  "q1": 138,
+  "cantos": "src/lancamento/v1-tela-A.json",
+  "fade": [
+   0.0,
+   0.01,
+   99,
+   100
+  ],
+  "trechos": [
+   {
+    "t0": 0.0,
+    "t1": 4.7,
+    "r0": 0,
+    "r1": 17,
+    "recorte": [
+     24,
+     0,
+     635,
+     1352
+    ]
+   }
+  ],
+  "aneis": [],
+  "smax": 75,
+  "vmin": 140
+ }
+}

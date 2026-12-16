@@ -1,14 +1,35 @@
 {
- "_nota": "Vídeo 3: áudio original inteiro, sem alteração; efeitos e telas finais.",
+ "_nota": "Vídeo 3: áudio original; a cena 2 (fala 'Aposto que...') estava ~14 dB mais baixa e a cena 6 ~6 dB: só o volume desses trechos foi igualado às outras falas (cortes nas pausas, 2,75 / 8,95 / 21,98 s).",
  "total": 38.15,
  "narracao": [],
  "ambiente": [
   {
    "de": 0,
-   "ate": 26.773,
+   "ate": 2.75,
    "em": 0,
    "fator": 1.0,
    "db": 0
+  },
+  {
+   "de": 2.75,
+   "ate": 8.95,
+   "em": 2.75,
+   "fator": 1.0,
+   "db": 14.5
+  },
+  {
+   "de": 8.95,
+   "ate": 21.98,
+   "em": 8.95,
+   "fator": 1.0,
+   "db": 0
+  },
+  {
+   "de": 21.98,
+   "ate": 26.773,
+   "em": 21.98,
+   "fator": 1.0,
+   "db": 6.0
   }
  ],
  "efeitos": [

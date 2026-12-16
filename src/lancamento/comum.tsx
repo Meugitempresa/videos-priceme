@@ -35,7 +35,7 @@ export const AirFryer: React.FC<{ t: number; x: number; y: number; largura: numb
   const op = entrada === "fixa" ? 1 : suave(t, t0, t0 + (entrada === "pop" ? 0.15 : 0.5));
   const flut = 9 * Math.sin(k * 1.8);
   const v = vista ? vista(t) : 0;
-  const vv = Math.min(1, Math.max(0, v));
+  const vv = 0 * Math.min(1, Math.max(0, v)); // sempre a mesma foto (frente): trocar de foto parecia distorção
   const giro = 1 - 0.16 * Math.sin(Math.PI * vv);  // "gira": achata no meio da troca de vista
   const troca = interpolate(vv, [0.42, 0.58], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }); // troca rápida, sem imagem dupla
   const altura = largura * (526 / 412);

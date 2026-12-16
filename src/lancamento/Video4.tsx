@@ -40,9 +40,15 @@ export const Video4: React.FC = () => {
   const wipe = t >= T_APP - 0.35 && t < T_APP + 0.35 ? (t < T_APP ? suave(t, T_APP - 0.35, T_APP) : 1 - suave(t, T_APP, T_APP + 0.35)) : 0;
   // selo do app sobre a tela do marido (fala 4), acompanhando o aparelho; posição levada pelo zoom de câmera
   const qt = (tela as Record<string, number[][]>)[String(f)];
-  const seloApp = suave(t, 10.4, 10.7) * (1 - suave(t, 13.8, 14.1));
+  // selos sobre a tela do celular do marido: sorteio (falas 2–3 e 5) e app (fala 4)
+  const FASES: [number, number, "sorteio" | "app"][] = [[3.5, 9.9, "sorteio"], [10.4, 14.0, "app"], [14.55, 19.0, "sorteio"]];
+  const fase = FASES.find(([a, b]) => t > a - 0.1 && t < b + 0.3);
+  const seloOp = fase ? suave(t, fase[0], fase[0] + 0.3) * (1 - suave(t, fase[1] - 0.3, fase[1])) : 0;
   let seloXY: [number, number] | null = null;
-  if (qt && seloApp > 0) { const px = x + (qt[1][0] - x) * z, py = y + (qt[1][1] - y) * z; seloXY = [Math.min(px + 40, 1044) - 428, py - 70]; }
+  if (qt && seloOp > 0 && fase) {
+    const px = x + (qt[1][0] - x) * z, py = y + (qt[1][1] - y) * z;
+    seloXY = [Math.min(px + 40, 1044) - (fase[2] === "app" ? 428 : 372), py - 70];
+  }
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {t < T_FORM ? (
@@ -56,7 +62,7 @@ export const Video4: React.FC = () => {
           {t > 28.6 ? <AirFryer t={t} x={770} y={1470} largura={440} t0={28.7} entrada="pop" filtro={QUENTE} /> : null}
           <Celular m={M7} t={t} /><SeloMock m={M7} t={t} />
           <Celular m={M9} t={t} /><SeloMock m={M9} t={t} />
-          {seloXY ? <Selo tipo="app" x={seloXY[0]} y={seloXY[1]} op={seloApp} escala={0.8} /> : null}
+          {seloXY && fase ? <Selo tipo={fase[2]} x={seloXY[0]} y={seloXY[1]} op={seloOp} escala={0.8} /> : null}
         </AbsoluteFill>
       ) : null}
       {t >= T_FIM && t < T_APP ? <AbsoluteFill style={{ opacity: t < T_FORM ? dis : 1 }}><TelaFormulario t={Math.max(0, t - T_FORM)} /></AbsoluteFill> : null}

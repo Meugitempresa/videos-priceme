@@ -1,6 +1,7 @@
 import { AbsoluteFill, Audio, Freeze, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import "../fontes";
 import cantos5 from "./v1-cena5-cantos.json";
+import telaA from "./v1-tela-A.json";
 import { AirFryer, DUR_TELA_APP, DUR_TELA_FORM, Faiscas, Selo, suave, TelaApp, TelaFormulario } from "./comum";
 import { MAGENTA, MARINHO } from "./marca";
 
@@ -42,7 +43,7 @@ const Cenas: React.FC<{ t: number; f: number }> = ({ t, f }) => {
     const i = CLIPES.findIndex(([t0], k) => t < (CLIPES[k + 1]?.[0] ?? T_HOLD));
     const [t0, arq, n] = CLIPES[i]; const q = Math.min(n - 1, f - Math.round(t0 * FPS));
     if (arq === "A") { // mergulho: zoom para dentro da tela acesa nos últimos 0,6 s
-      const z = 1 + 0.6 * suave(t, 4.03, 4.63); return <Clip arq="A" q={q} z={z} ox={540} oy={940} />;
+      const z = 1 + 0.6 * suave(t, 4.03, 4.63); return <Clip arq="A-tela" q={Math.max(q, 3)} z={z} ox={540} oy={940} />;
     }
     if (arq === "B") {
       const k = t - t0; const dz = suave(t, t0, t0 + 0.35); // o mundo mágico entra ainda "dentro" do mergulho
@@ -50,7 +51,7 @@ const Cenas: React.FC<{ t: number; f: number }> = ({ t, f }) => {
       return (
         <AbsoluteFill>
           <Clip arq="B" q={q} z={kb * (1.12 - 0.12 * dz)} />
-          {k < 0.27 ? <AbsoluteFill style={{ opacity: 1 - k / 0.27 }}><Clip arq="A" q={138} z={1.6} ox={540} oy={940} /></AbsoluteFill> : null}
+          {k < 0.27 ? <AbsoluteFill style={{ opacity: 1 - k / 0.27 }}><Clip arq="A-tela" q={138} z={1.6} ox={540} oy={940} /></AbsoluteFill> : null}
           <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, rgba(255,230,255,0.9), rgba(255,230,255,0) 60%)", opacity: k < 0.3 ? 1 - k / 0.3 : 0 }} />
         </AbsoluteFill>
       );
@@ -77,6 +78,12 @@ const Cenas: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   );
 };
 
+// selo do app sobre o celular da cena 1 (tela inicial do app)
+const SeloCena1: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+  const op = suave(t, 1.3, 1.65) * (1 - suave(t, 3.7, 4.0)); if (op <= 0) return null;
+  const q = (telaA as Record<string, number[][]>)[String(Math.min(138, f))]; if (!q) return null;
+  return <Selo tipo="app" x={Math.min(q[1][0] + 30, 1044) - 428} y={q[1][1] - 70} op={op} escala={0.9} />;
+};
 const SeloTela: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   if (t < T_C5 + 0.2 || t > T_FIM_C5 + 0.4) return null;
   const q = (cantos5 as Record<string, number[][]>)[String(Math.min(f, Math.round(T_C5 * FPS) + 263))];
@@ -104,6 +111,7 @@ export const Video1: React.FC = () => {
             </AbsoluteFill>
           ) : null}
           <SeloTela t={t} f={f} />
+          <SeloCena1 t={t} f={f} />
         </AbsoluteFill>
       ) : null}
       {t >= T_FIM_C5 && t < T_APP ? <AbsoluteFill style={{ opacity: t < T_FORM ? dis : 1 }}><TelaFormulario t={Math.max(0, t - T_FORM)} /></AbsoluteFill> : null}

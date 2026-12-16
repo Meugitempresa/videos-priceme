@@ -62,7 +62,7 @@ def compoe(f, c, rec, n):
     warp = cv2.warpPerspective(im, M, (W, H), flags=cv2.INTER_LANCZOS4)
     quad = np.zeros((H, W), np.uint8); cv2.fillPoly(quad, [np.round(q).astype(np.int32)], 1)
     hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
-    lisa = ((hsv[..., 2] > 165) & (hsv[..., 1] < 50)).astype(np.uint8) & quad
+    lisa = ((hsv[..., 2] > c.get("vmin", 165)) & (hsv[..., 1] < c.get("smax", 50))).astype(np.uint8) & quad
     lisa = cv2.morphologyEx(lisa, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     lisa = cv2.morphologyEx(lisa, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
     a = cv2.GaussianBlur(lisa.astype(np.float32), (0, 0), 1.2)[..., None]

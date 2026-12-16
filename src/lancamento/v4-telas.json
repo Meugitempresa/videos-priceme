@@ -1,8 +1,47 @@
 {
- "_nota": "Vídeo 4: tela inicial do app (nome da conta borrado) no celular do marido durante a fala 4 (10,26–13,5 s).",
- "celular": {
+ "_nota": "Vídeo 4: celular do marido. Falas 2–3 (3,2–10,2 s) e 5 (14,0–19,1 s): formulário do sorteio; fala 4 (10,1–14,3 s): tela inicial do app (nome borrado).",
+ "form1": {
+  "arquivo": "public/lancamento/form-sorteio-tela45.mp4",
+  "q0": 97,
+  "q1": 309,
+  "cantos": "src/lancamento/v4-tela.json",
+  "fade": [
+   3.2,
+   3.35,
+   9.95,
+   10.3
+  ],
+  "trechos": [
+   {
+    "t0": 3.2,
+    "t1": 6.5,
+    "r0": 0,
+    "r1": 40,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   },
+   {
+    "t0": 6.5,
+    "t1": 10.4,
+    "r0": 130,
+    "r1": 200,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
+    ]
+   }
+  ],
+  "aneis": []
+ },
+ "app": {
   "arquivo": "public/receita/simulado-borrada.mp4",
-  "q0": 290,
+  "q0": 298,
   "q1": 432,
   "cantos": "src/lancamento/v4-tela.json",
   "fade": [
@@ -22,6 +61,33 @@
      0,
      635,
      1352
+    ]
+   }
+  ],
+  "aneis": []
+ },
+ "form2": {
+  "arquivo": "public/lancamento/form-sorteio-tela45.mp4",
+  "q0": 420,
+  "q1": 574,
+  "cantos": "src/lancamento/v4-tela.json",
+  "fade": [
+   14.0,
+   14.35,
+   99,
+   100
+  ],
+  "trechos": [
+   {
+    "t0": 14.0,
+    "t1": 19.2,
+    "r0": 0,
+    "r1": 60,
+    "recorte": [
+     0,
+     0,
+     436,
+     967
     ]
    }
   ],
