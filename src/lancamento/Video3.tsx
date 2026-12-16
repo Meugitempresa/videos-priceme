@@ -1,10 +1,10 @@
-import { AbsoluteFill, Audio, Freeze, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame } from "remotion";
 import "../fontes";
 import { AirFryer, DUR_TELA_APP, DUR_TELA_FORM, Selo, suave, TelaApp, TelaFormulario } from "./comum";
 import { MAGENTA, MARINHO } from "./marca";
 
 // Vídeo 3 "O desafio do cafezinho": base = video_3 com o formulário na tela do celular (v3-telas.json).
-// Falas 3 e 6: a air fryer flutua, brilhante, acima da xícara (pedido da cliente), sem zoom e sem bordas.
+// Falas 3 e 6: a air fryer fica sobre o balcão do fundo, à esquerda (para onde a xícara aponta), com sombra, sem zoom e sem bordas.
 const FPS = 30;
 const T_FIM = 26.75, T_FORM = T_FIM + 0.4, T_APP = T_FORM + DUR_TELA_FORM, T_TOTAL = T_APP + DUR_TELA_APP;
 export const DURACAO_V3 = Math.round(T_TOTAL * FPS);
@@ -22,9 +22,13 @@ export const Video3: React.FC = () => {
   const cena = (
     <AbsoluteFill>
       <Base q={q} />
+      {/* fala 3: a xícara aponta para a esquerda: a air fryer aparece ali, sobre a mesa, ATRÁS da xícara
+          (a xícara recortada quadro a quadro fica por cima), com sombra na mesa e margem das bordas */}
       {t >= 10.9 && t < 13.95 ? <AbsoluteFill style={{ opacity: 1 - suave(t, 13.6, 13.9) }}>
-        <AirFryer t={t} x={540} y={350} largura={400} t0={11.15} entrada="pop" sombra={false} brilho={1.6} filtro={`${QUENTE} drop-shadow(0 0 14px rgba(255,236,200,0.95)) drop-shadow(0 0 34px rgba(255,140,230,0.6))`} /></AbsoluteFill> : null}
-      {t >= 22.3 ? <AirFryer t={t} x={540} y={350} largura={400} t0={22.45} entrada="pop" sombra={false} brilho={1.6} filtro={`${QUENTE} drop-shadow(0 0 14px rgba(255,236,200,0.95)) drop-shadow(0 0 34px rgba(255,140,230,0.6))`} /> : null}
+        <AirFryer t={t} x={268} y={388} largura={400} t0={11.0} entrada="pop" sombra brilho={1.1} filtro={QUENTE} />
+        {q >= 320 && q <= 420 ? <Img src={staticFile(`lancamento/v3xicara/${String(q).padStart(4, "0")}.png`)} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920 }} /> : null}
+      </AbsoluteFill> : null}
+      {t >= 22.3 ? <AirFryer t={t} x={262} y={372} largura={380} t0={22.45} entrada="pop" sombra brilho={1.1} filtro={QUENTE} /> : null}
     </AbsoluteFill>
   );
   const selo = suave(t, 14.2, 14.55) * (1 - suave(t, 21.6, 21.9));
