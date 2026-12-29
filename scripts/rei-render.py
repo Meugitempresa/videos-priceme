@@ -16,7 +16,7 @@ CLIPES = [  # (início, fim) aparados: início = 1º quadro; fim = ~0,2 s após 
     (0.000, 6.150), (6.467, 9.100), (9.667, 13.450), (13.667, 20.100), (20.100, 25.100), (25.100, 30.733), (30.733, 37.030)]
 DUR = [b - a for a, b in CLIPES]
 INI = list(np.cumsum([0] + DUR[:-1]))
-T_CARTAO = sum(DUR); DUR_CARTAO = 6.0; T_TOTAL = T_CARTAO + DUR_CARTAO
+T_CARTAO = sum(DUR); DUR_CARTAO = 168 / 30; T_TOTAL = T_CARTAO + DUR_CARTAO  # tela final da cliente (edicao/finalizacao.mp4)
 MON = (760, 751, 1063, 1421)  # tela verde do monitor (x0, y0, x1, y1), câmera fixa
 MONC = (911.5, 1086.0); FC = (540.0, 960.0)
 ANT, COL = (590.0, 685.0), (245.0, 635.0)  # rostos (clipes 04–06)
@@ -162,10 +162,19 @@ def icone(nome, tam=180):
         d.line([(x0, y0), (x0 + w - dob, y0), (x0 + w, y0 + dob), (x0 + w, y0 + h), (x0, y0 + h), (x0, y0)], fill=az, width=L, joint="curve")
         d.line([(x0 + w - dob, y0), (x0 + w - dob, y0 + dob), (x0 + w, y0 + dob)], fill=az, width=L, joint="curve")
         d.line([(x0 + w * 0.2, y0 + h * 0.6), (x0 + w * 0.42, y0 + h * 0.8), (x0 + w * 0.82, y0 + h * 0.36)], fill=mg, width=int(L * 1.2), joint="curve")
-    elif nome == "relogio":
-        r = n * 0.26; d.ellipse((c - r, c - r, c + r, c + r), outline=az, width=L)
-        d.line([(c, c), (c, c - r * 0.65)], fill=az, width=L); d.line([(c, c), (c + r * 0.5, c + r * 0.15)], fill=mg, width=L)
-        d.ellipse((c - L * 0.8, c - L * 0.8, c + L * 0.8, c + L * 0.8), fill=az)
+    elif nome == "relogio":  # despertador: sinos, pés, 12 marcações, ponteiros em 10h10
+        r = n * 0.24; cy = c + n * 0.03
+        for sx in (-1, 1):
+            bx, by = c + sx * r * 0.78, cy - r * 0.95
+            d.chord((bx - r * 0.42, by - r * 0.42, bx + r * 0.42, by + r * 0.42), 180 + (0 if sx < 0 else 0) - 35 * sx, 360 - 35 * sx, fill=az)
+            d.line([(c + sx * r * 0.62, cy + r * 0.82), (c + sx * r * 0.85, cy + r * 1.12)], fill=az, width=L)
+        d.ellipse((c - r, cy - r, c + r, cy + r), fill=(255, 255, 255, 255), outline=az, width=L)
+        for i in range(12):
+            a = i * math.pi / 6; r0 = r * (0.62 if i % 3 == 0 else 0.74)
+            d.line([(c + math.sin(a) * r0, cy - math.cos(a) * r0), (c + math.sin(a) * r * 0.84, cy - math.cos(a) * r * 0.84)], fill=az, width=int(L * (0.7 if i % 3 == 0 else 0.45)))
+        d.line([(c, cy), (c - r * 0.36, cy - r * 0.22)], fill=az, width=int(L * 1.1))
+        d.line([(c, cy), (c + r * 0.5, cy - r * 0.34)], fill=mg, width=int(L * 0.9))
+        d.ellipse((c - L * 0.9, cy - L * 0.9, c + L * 0.9, cy + L * 0.9), fill=mg)
     elif nome == "fila":
         for i, dx in enumerate((-0.2, 0, 0.2)):
             x = c + dx * n; hr = n * 0.055
@@ -176,9 +185,9 @@ def icone(nome, tam=180):
         d.line([(c - n * 0.3, c + n * 0.27), (c + n * 0.3, c - n * 0.27)], fill=mg, width=int(L * 1.3))
     im = im.resize((tam, tam), Image.LANCZOS)
     a = np.asarray(im).astype(np.float32); return cv2.cvtColor(a[..., :3].astype(np.uint8), cv2.COLOR_RGB2BGR).astype(np.float32), a[..., 3] / 255
-ICONES = {k: icone(k) for k in ("app", "receita", "relogio", "fila")}
+ICONES = {k: icone(k) for k in ("receita", "relogio", "fila")}
 # (clipe, instante da palavra, ícone, centro na saída) — posições escolhidas fora de rostos, mãos e monitor
-GRAF = [(2, 1.87, "app", (575, 1180)), (3, 1.23, "receita", (880, 370)), (3, 4.35, "relogio", (880, 370)),
+GRAF = [(3, 1.23, "receita", (880, 370)), (3, 4.35, "relogio", (880, 370)),
         (4, 0.56, "relogio", (200, 370)), (6, 0.73, "fila", (860, 360))]
 
 def desenha(f, nome, centro, k):
@@ -198,6 +207,9 @@ def texto_img(txt, fonte, cor):
     bb = fonte.getbbox(txt); im = Image.new("RGBA", (bb[2] - bb[0] + 8, bb[3] - bb[1] + 8), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((4 - bb[0], 4 - bb[1]), txt, font=fonte, fill=cor); return im
 T_EB = texto_img("EM BREVE", F800, (248, 17, 239, 255)); T_AT = texto_img("@pharmaonlineplus", F700, (255, 255, 255, 255))
+FINAL = le("edicao/finalizacao.mp4")
+def cartao_video(t):
+    return FINAL[min(len(FINAL) - 1, int(t * 30 + 1e-6))].copy(), []
 def cartao(t):
     base = Image.new("RGBA", (W, H), (30, 39, 130, 255)); caixas = []
     def cola(im, cx, cy, op, esc):
@@ -241,7 +253,7 @@ def main():
         if teste and n > max(teste): break
         t = n / FPS
         if t >= T_CARTAO:
-            f, cx = cartao(t - T_CARTAO)
+            f, cx = cartao_video(t - T_CARTAO)
             if n == int(round((T_CARTAO + 2.0) * FPS)): log["cartao"] = cx
         else:
             k = max(i for i in range(7) if t >= INI[i] - 1e-9); tl = t - INI[k]

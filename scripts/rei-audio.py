@@ -6,7 +6,7 @@ import numpy as np, soundfile as sf
 SR = 48000; S = lambda t: int(round(t * SR)); rng = np.random.default_rng(9)
 sys.path.insert(0, "scripts")
 CLIPES = [(0.000, 6.150), (6.467, 9.100), (9.667, 13.450), (13.667, 20.100), (20.100, 25.100), (25.100, 30.733), (30.733, 37.030)]
-DUR = [b - a for a, b in CLIPES]; INI = list(np.cumsum([0] + DUR[:-1])); T_C = sum(DUR); TOTAL = T_C + 6.0
+DUR = [b - a for a, b in CLIPES]; INI = list(np.cumsum([0] + DUR[:-1])); T_C = sum(DUR); TOTAL = T_C + 168 / 30
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "edicao/clipes.mp4", "-vn", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True).stdout
 a = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
 def lufs(x):
@@ -44,10 +44,13 @@ SONS = {"clique": clique, "whoosh": whoosh, "notif": notif, "pop": pop, "entrada
 o = lambda k, t: float(INI[k] + t)
 EF = [(o(3, 0.51), "clique"), (o(3, 0.91), "clique"), (o(3, 0.85), "whoosh"), (o(3, 4.75), "whoosh"), (o(3, 4.99), "notif"),
       (o(5, 2.35), "whoosh"), (o(5, 3.16), "clique"), (o(5, 5.32), "clique"),
-      (o(2, 1.87), "pop"), (o(3, 1.23), "pop"), (o(3, 4.35), "pop"), (o(4, 0.56), "pop"), (o(6, 0.73), "pop"), (o(6, 2.30), "pop"),
-      (T_C - 0.12, "whoosh"), (T_C + 0.05, "entrada")]
+      (o(3, 1.23), "pop"), (o(3, 4.35), "pop"), (o(4, 0.56), "pop"), (o(6, 0.73), "pop"), (o(6, 2.30), "pop"),
+      (T_C - 0.12, "whoosh")]
 for t, s in EF:
     w = SONS[s](); i = S(t); y[i:i + len(w)] += w[:, None]
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "edicao/finalizacao.mp4", "-vn", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True).stdout
+fim = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)  # som da tela final da cliente, sem alteração
+n = min(len(fim), len(y) - S(T_C)); y[S(T_C):S(T_C) + n] += fim[:n]
 sf.write(sys.argv[1] + ".pre.wav", y.astype(np.float32), SR, subtype="FLOAT")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", sys.argv[1] + ".pre.wav", "-af", "alimiter=limit=0.84:attack=1:release=50:level=disabled",
                 "-ar", "48000", "-c:a", "pcm_s24le", sys.argv[1]], check=True)

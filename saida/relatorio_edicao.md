@@ -1,7 +1,7 @@
 # O Rei da Fila — relatório de edição
 
 Saída: `saida/o_rei_da_fila_final.mp4` — 1080×1920, 24 fps, H.264 High yuv420p CRF 17 (+faststart), AAC 48 kHz 192 kbps estéreo,
-**41,92 s**, **−14,2 LUFS** integrado, pico **−1,4 dBTP**. Folha de contato: `saida/folha_de_contato.png`.
+**41,53 s**, **−14,2 LUFS** integrado, pico **−1,5 dBTP**. Folha de contato: `saida/folha_de_contato.png`.
 Scripts: `scripts/rei-render.py` (imagem), `scripts/rei-audio.py` (som), `scripts/rei-borrar.py` (dados nas gravações), `scripts/rei-verificar.py`.
 
 ## Cortes (tempos no arquivo-fonte `Design sem nome (11).mp4` → no vídeo final)
@@ -14,7 +14,7 @@ Scripts: `scripts/rei-render.py` (imagem), `scripts/rei-audio.py` (som), `script
 | 05 | 20,100–25,100 | 19,00–24,00 | Colega 0,24–0,95 · Seu Antônio 1,52–3,6 · Colega 3,84–4,9 |
 | 06 | 25,100–30,733 | 24,00–29,63 | Calma 0,76 · Precisou de atendimento 1,64–2,75 · Fale 3,16 · chatbot 4,04 · app 4,92 · Farma Online 5,32–5,63 |
 | 07 | 30,733–37,030 | 29,63–35,93 | Fila 0,73 · só de lembrança 1,37–2,1 · joinha 2,3 · slogan 2,65–6,1 |
-| cartão | — | 35,93–41,92 | logo 0,0 · "EM BREVE" 0,8 · @pharmaonlineplus 1,4 |
+| tela final | `finalizaçao_de_video.mp4` (cliente) | 35,93–41,53 | usada sem alteração, com o som dela |
 
 Tempos por palavra: Parakeet v3 (local; faster-whisper indisponível porque o Hugging Face é bloqueado aqui).
 Crossfade de 60 ms em todos os cortes. Nível de áudio no ponto de corte: 6,15 s −47,7 dB · 8,78 s −55,1 dB · 12,57 s −46,3 dB ·
@@ -38,9 +38,9 @@ c01 1,00→1,08 · c02 punch 1,00→1,06 em "não vá" · c03 1,06→1,00 · c04
 O plano pedia 1,7x no clipe 04; usei 1,6x (limite da especificação técnica).
 
 ## Gráficos (sem texto; caixas em px do quadro final; todos dentro da área segura 108–972 × 270–1536)
-app (c03, 11,25 s) [485,1090,665,1270] entre as mãos · receita (c04) [790,280,970,460] · relógio (c04) [790,280,970,460] ·
-relógio (c05) [110,280,290,460] · fila com traço (c07) [770,270,950,450] · anel na etapa de triagem: dentro da tela do monitor.
-Cartão final: logo, "EM BREVE" e @pharmaonlineplus, todos dentro da área segura. Nenhum outro texto adicionado.
+receita (c04) [790,280,970,460] · despertador (c04, "minutos") [790,280,970,460] ·
+despertador (c05, "minutos?") [110,280,290,460] · fila com traço (c07) [770,270,950,450] · anel na etapa de triagem: dentro da tela do monitor.
+Revisão 2 (pedido da cliente): ícone de app em "aplicativo" retirado; relógio redesenhado como despertador (sinos, pés, 12 marcações, ponteiros em 10h10). Nenhum texto adicionado.
 
 ## Monitor
 Tela verde detectada (câmera fixa, variação ≤ 1 px): x 760–1063, y 751–1421 (303×670). Chroma key só dentro desse retângulo + 12 px,
@@ -54,8 +54,7 @@ verde chroma em todos os quadros dos clipes 04–06.
 - Conferência por OCR das gravações borradas: 0 quadros com nome, preço ou endereço legível.
 
 ## Desvios e pendências
-1. **Narração final ausente** (`narracao_final.wav` não foi enviada): cartão em silêncio, com um som suave de entrada. Não gerei voz.
-2. **logo.png não enviado**: usei o logo pHarma Online já recortado dos vídeos anteriores (`public/lancamento/logo-transparente.png`).
+1. Tela final substituída pela enviada pela cliente (30 → 24 fps, imagem e som sem alteração); corte seco com whoosh suave.
 3. Os 7 clipes vieram num arquivo só; separei pelos cortes de cena (ordem 01–07 conferida).
 4. Durações reais diferentes das pedidas (c01 6,5 s; c04 6,4 s; c05 5,0 s; c06 5,6 s): todas as âncoras foram ajustadas às palavras reais.
 5. Digitação no c06 acelerada ~5,5x (não 3–4x), porque a fala "do chatbot do próprio app" dura ~1 s.

@@ -4,12 +4,12 @@ import json, subprocess, unicodedata
 sem_acento = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode()
 import cv2, numpy as np, soundfile as sf
 INI = [0, 6.15, 8.783, 12.567, 19.0, 24.0, 29.633]
-ANC = [("c03 'aplicativo' - ícone de app", 2, 1.87 + 0.3), ("c04 'mando' - toque Fazer orçamento", 3, 0.51), ("c04 'receita' - ícone", 3, 1.23 + 0.3),
+ANC = [("c03 'aplicativo' (sem ícone)", 2, 1.87 + 0.3), ("c04 'mando' - toque Fazer orçamento", 3, 0.51), ("c04 'receita' - ícone", 3, 1.23 + 0.3),
        ("c04 'foto' - toque Tirar foto", 3, 0.91), ("c04 'app' - envio (último quadro)", 3, 1.87), ("c04 'farmacêutica' - anel 1ª triagem", 3, 2.51 + 0.25),
        ("c04 'minutos' - relógio", 3, 4.35 + 0.3), ("c04 'orçamento' - notificação", 3, 4.99), ("c04 'tela' - Valores", 3, 6.11),
        ("c05 'minutos?' - Colega + relógio", 4, 0.56 + 0.3), ("c05 Seu Antônio", 4, 2.2), ("c05 'dúvidas?' - Colega", 4, 4.3),
        ("c06 'Precisou de atendimento' - punch-in", 5, 2.2), ("c06 'Fale' - toque", 5, 3.12), ("c06 'app' - digitação completa", 5, 5.08),
-       ("c06 'Farma Online' - Enviar", 5, 5.4), ("c07 'Fila' - ícone", 6, 0.73 + 0.3), ("c07 joinha", 6, 2.45), ("cartão final", None, 35.93 + 2.5)]
+       ("c06 'Farma Online' - Enviar", 5, 5.4), ("c07 'Fila' - ícone", 6, 0.73 + 0.3), ("c07 joinha", 6, 2.45), ("tela final da cliente", None, 35.93 + 3.0)]
 cap = cv2.VideoCapture("saida/o_rei_da_fila_final.mp4"); fr = {}
 alvos = {round((INI[k] + t if k is not None else t) * 24): nome for nome, k, t in ANC}
 n = 0
