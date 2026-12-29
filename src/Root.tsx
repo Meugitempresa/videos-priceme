@@ -6,6 +6,7 @@ import { DURACAO as DURACAO_PHARMA, PharmaOnline } from "./pharma/PharmaOnline";
 import { DURACAO_TUTORIAL, Tutorial } from "./tutorial/Tutorial";
 import { DURACAO_TUTORIAL2, Tutorial2 } from "./tutorial2/Tutorial2";
 import { DURACAO_INSTALACAO, Instalacao } from "./instalacao/Instalacao";
+import { DURACAO_IPHONE, InstalacaoIphone } from "./instalacao-iphone/Iphone";
 import { DURACAO_ESTADIO, Estadio } from "./estadio/Estadio";
 import { DURACAO_RECEITA, Receita } from "./receita/Receita";
 import { DURACAO_VO, Vo } from "./vo/Vo";
@@ -64,6 +65,14 @@ export const RemotionRoot: React.FC = () => {
         id="InstalacaoPriceMe"
         component={Instalacao}
         durationInFrames={DURACAO_INSTALACAO}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="InstalacaoIphone"
+        component={InstalacaoIphone}
+        durationInFrames={DURACAO_IPHONE}
         fps={30}
         width={1080}
         height={1920}
