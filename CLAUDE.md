@@ -146,3 +146,13 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
   Pedido da cliente: a tela do formulário NÃO leva certificado, regulamento nem data do sorteio (ela põe depois, à mão).
 - Telas finais, air fryer, selos e fundo animado em `src/lancamento/comum.tsx` (iguais nos 5). Áudio: `scripts/lancamento-audio.py <vN-audio.json> ...`.
 - Composições `LancamentoVideo1..5`, `TelaFormulario`, `TelaApp`; saídas em `saida/lancamento_videoN.mp4`, `saida/tela_formulario.mp4`, `saida/tela_app.mp4`.
+
+## Instalação da pHarma Online no iPhone — `src/pharma-iphone`
+
+- Gêmeo do tutorial de Android (`src/instalacao`) nas cores da pHarma: azuis → tons de #140274 (fundo #2A1A9C → #140274 → #0B0147), ciano → magenta #E000CE.
+- Em `edicao/pharma-iphone/` (fora do git): `narracao.mp3` (ElevenLabs) e `print1..4,6,7.png`. O P5 é montado em HTML:
+  `NODE_PATH=$(npm root -g) node scripts/pharma-iphone-p5.mjs` → `print5.png`.
+- Camadas: `python scripts/pharma-iphone-camadas.py` → `public/pharma-iphone/*.png` + `src/pharma-iphone/camadas.json`.
+- Áudio: `ffmpeg -i edicao/pharma-iphone/narracao.mp3 -af "volume=6.9dB,alimiter=limit=0.84:level=disabled" -ar 48000 -ac 2 public/pharma-iphone/narracao.wav` (−15 LUFS).
+- Final: `npx remotion render src/index.ts InstalacaoPharmaIphone saida/pharma-iphone/instalacao-pharmaonline-iphone.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
+- Tempos e verificação em `saida/pharma-iphone/tabela_tempos.md`.
