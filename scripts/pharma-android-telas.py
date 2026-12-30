@@ -175,12 +175,12 @@ grava("t6-rotulo", np.full((*lab.shape, 3), 255, np.uint8), (la * 255).astype(np
 P6 = L6
 
 # ---------- P7: P2 sem a barra do Chrome (app em tela cheia) ----------
-d = 197 - 90  # o site sobe até logo abaixo da barra de status
+d = 203 - 90  # o site sobe até logo abaixo da barra de status (sem a borda da barra do Chrome, y 197–202)
 P7 = np.empty_like(P2)
-P7[90:H - d] = P2[197:H]
+P7[90:H - d] = P2[203:H]
 fundo = P2[1790:1820].copy()  # azul da página, abaixo do último cartão
 for y in range(H - d - 60, H): P7[y] = fundo[(y - (H - d - 60)) % 30]
-P7[H - d - 60:H - d] = P2[197 + (H - d - 60) - 90:197 + (H - d) - 90]
+P7[H - d - 60:H - d] = P2[203 + (H - d - 60) - 90:203 + (H - d) - 90]
 P7[:90] = P2[205:206]
 cor_azul = P2[1800, 400].copy(); fim = 1766 - d  # fim do último cartão no P7
 P7[fim + 6:] = cv2.GaussianBlur(P2[1772:1822], (0, 0), 2).mean((0, 1)).astype(np.uint8)

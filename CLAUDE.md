@@ -156,3 +156,13 @@ Transcrição: neste ambiente de nuvem `huggingface.co` é bloqueado; os modelos
 - Áudio: `ffmpeg -i edicao/pharma-iphone/narracao.mp3 -af "volume=6.9dB,alimiter=limit=0.84:level=disabled" -ar 48000 -ac 2 public/pharma-iphone/narracao.wav` (−15 LUFS).
 - Final: `npx remotion render src/index.ts InstalacaoPharmaIphone saida/pharma-iphone/instalacao-pharmaonline-iphone.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
 - Tempos e verificação em `saida/pharma-iphone/tabela_tempos.md`.
+
+## Instalação da pHarma Online no Android — `src/pharma-android`
+
+- Par do vídeo do iPhone (mesmas cores, legendas, setas, anéis, zooms e cartão final); gêmeo da referência de Android.
+- Em `edicao/pharma-android/` (fora do git): `narracao.mp3`, `p1..p3.png`, `p4-base.png` (só a janela), `p5-base.png` (só o aviso), `p6.png`
+  e `fontes/roboto-latin-400-normal.woff` (de `npm pack @fontsource/roboto`).
+- Telas e camadas: `python scripts/pharma-android-telas.py` → `edicao/pharma-android/telas/P1..P7.png`, `public/pharma-android/*` e
+  `src/pharma-android/camadas.json` (coordenadas do print 841×1870; a tela mostra o print × 720/841, cortando 20 px em cima).
+- Áudio: `ffmpeg -i edicao/pharma-android/narracao.mp3 -af "volume=6.4dB,alimiter=limit=0.84:level=disabled" -ar 48000 -ac 2 public/pharma-android/narracao.wav`
+- Final: `npx remotion render src/index.ts InstalacaoPharmaAndroid saida/pharma-android/instalacao-pharmaonline-android.mp4 --codec=h264 --crf=17 --x264-preset=medium --audio-codec=aac --audio-bitrate=256k`
