@@ -389,7 +389,12 @@ export const PharmaIphone: React.FC = () => {
       <Celular t={t} />
       <Legenda t={t} />
       <Encerramento t={t} />
-      <AbsoluteFill style={{ background: COR.azul, opacity: entrada }} />
+      {/* capa: o 1º quadro (miniatura do WhatsApp) mostra a logo da pHarma Online sobre o degradê, que some em 0,2 s como a abertura da referência */}
+      {entrada > 0 ? (
+        <AbsoluteFill style={{ background: `linear-gradient(180deg, ${COR.azul} 0%, ${COR.escuro} 100%)`, opacity: entrada, alignItems: "center", justifyContent: "center" }}>
+          <Img src={staticFile("lancamento/logo-transparente.png")} style={{ width: 760, height: (760 * 119) / 467 }} />
+        </AbsoluteFill>
+      ) : null}
       <Audio src={staticFile("pharma-iphone/narracao.wav")} />
     </AbsoluteFill>
   );
