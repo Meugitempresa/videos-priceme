@@ -84,7 +84,7 @@ grava("t1-sugestao", pequeno(sug)); J["t1_sugestao"] = ret(26, 128, 828, 300)
 # texto: altura das maiúsculas 1163–1188 (base 1188), largura 423 px no print
 J["t1_texto"] = {"x": round(X(124), 1), "tam": round(33 * S, 2), "esp": round(-0.6 * S, 2), "cor": "#000000", "cursor": "#0075FD",
                  "cy": round(Y(1177), 1), "ch": round(44 * S, 1)}
-J["t1_ir"] = ret(646, 1588, 840, 1678)
+J["t1_ir"] = ret(652, 1592, 834, 1674)  # um pouco por dentro da tecla: o anel não encosta na borda no zoom
 teclas = {}
 for y0, y1, xs, x0 in ((1252, 1341, "qwertyuiop", 47), (1365, 1453, "asdfghjkl", 89), (1476, 1565, "zxcvbnm", 173.5)):
     for i, ch in enumerate(xs):

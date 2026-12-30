@@ -51,20 +51,20 @@ type Destaque = { de: number; ate: number; toque?: number; r: R; raio?: number; 
 // seta e anel 0,3 s antes da palavra; o toque cai na palavra
 const DESTAQUES: Destaque[] = [
   { de: 5.16, ate: 9.4, r: C.t1_campo, raio: 37, margem: 0 }, // campo de endereço
-  { de: 9.35, ate: 9.8, toque: T.ir, r: C.t1_ir, raio: 14, margem: 4, seta: "baixo" }, // "ir"
+  { de: 9.35, ate: 9.8, toque: T.ir, r: C.t1_ir, raio: 14, margem: 2, seta: "baixo" }, // "ir"
   { de: 12.04, ate: 12.55, toque: T.pontos, r: C.t2_pontos, raio: 41, margem: 2, seta: "baixo" }, // três pontinhos
   { de: 16.28, ate: 16.75, toque: T.compartilhar, r: C.t3_compartilhar, raio: 16, margem: 2, seta: "esquerda" }, // Compartilhar
   { de: 19.08, ate: 19.55, toque: T.item, r: C.t4_item, raio: 22, margem: 4, seta: "cima" }, // Adicionar à Tela de Início
   { de: 21.64, ate: 23.9, r: C.t5_toggle, raio: 30, margem: 4 }, // Abrir como app web (sem toque)
-  { de: 24.68, ate: 25.25, toque: T.adicionar, r: C.t5_adicionar, raio: 30, margem: 2, seta: "cima" }, // Adicionar
+  { de: 24.68, ate: 25.25, toque: T.adicionar, r: C.t5_adicionar, raio: 30, margem: 0, seta: "cima" }, // Adicionar
   { de: 27.88, ate: 32.5, toque: T.toqueIcone, r: C.t6_icone, raio: 28, seta: "direita" }, // ícone
   { de: 33.24, ate: 36.1, r: C.t7_fazer, raio: 47, seta: "cima" }, // Fazer meu orçamento (sem toque)
 ];
 
 // câmera (zoom na tela, como na referência): chaves (t, escala, origem x, origem y), ease-in-out cúbico
-const campo = [cx(C.t1_campo), cy(C.t1_campo)], ir = [cx(C.t1_ir), cy(C.t1_ir)], pts = [690, cy(C.t2_pontos)];
+const campo = [cx(C.t1_campo), cy(C.t1_campo)], ir = [700, cy(C.t1_ir)], pts = [690, cy(C.t2_pontos)];
 // origens de "Compartilhar" e "Adicionar" um pouco à direita do centro, para o anel não sair da tela no zoom
-const comp = [560, cy(C.t3_compartilhar)], adic = [655, cy(C.t5_adicionar)], ico = [cx(C.t6_icone), cy(C.t6_icone)];
+const comp = [640, cy(C.t3_compartilhar)], adic = [690, cy(C.t5_adicionar)], ico = [cx(C.t6_icone), cy(C.t6_icone)];
 const CAM: [number, number, number[]][] = [
   [0, 1, campo], [4.95, 1, campo], [5.55, 1.1, campo], [9.2, 1.1, campo], [9.5, 1.1, ir], [9.7, 1.1, ir], [10.2, 1, ir],
   [11.69, 1, pts], [12.29, 1.15, pts], [12.7, 1.15, pts], [14.9, 1.18, comp], [16.8, 1.18, comp], [17.3, 1, comp],
