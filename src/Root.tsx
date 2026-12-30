@@ -8,6 +8,7 @@ import { DURACAO_TUTORIAL2, Tutorial2 } from "./tutorial2/Tutorial2";
 import { DURACAO_INSTALACAO, Instalacao } from "./instalacao/Instalacao";
 import { DURACAO_IPHONE, InstalacaoIphone } from "./instalacao-iphone/Iphone";
 import { DURACAO_PHARMA_IPHONE, PharmaIphone } from "./pharma-iphone/PharmaIphone";
+import { DURACAO_PHARMA_ANDROID, PharmaAndroid } from "./pharma-android/PharmaAndroid";
 import { DURACAO_ESTADIO, Estadio } from "./estadio/Estadio";
 import { DURACAO_RECEITA, Receita } from "./receita/Receita";
 import { DURACAO_VO, Vo } from "./vo/Vo";
@@ -82,6 +83,14 @@ export const RemotionRoot: React.FC = () => {
         id="InstalacaoPharmaIphone"
         component={PharmaIphone}
         durationInFrames={DURACAO_PHARMA_IPHONE}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="InstalacaoPharmaAndroid"
+        component={PharmaAndroid}
+        durationInFrames={DURACAO_PHARMA_ANDROID}
         fps={30}
         width={1080}
         height={1920}

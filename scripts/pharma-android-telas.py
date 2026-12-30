@@ -154,7 +154,9 @@ P4[fy:] = (P4[fy:] * (1 - mf[..., None] / 255.0) + f * (mf[..., None] / 255.0)).
 tx0, ty0, tx1, ty1 = 146, 1706, 696, 1797
 toast = p5b[ty0:ty1, tx0:tx1].copy()
 mt = arred(toast.shape[0], toast.shape[1], (ty1 - ty0) // 2)
-grava("t5-aviso", toast, mt); G["t5_aviso"] = [tx0, ty0, tx1 - tx0, ty1 - ty0]
+grava("t5-aviso", toast, mt)
+ty0, ty1 = 1636, 1636 + (ty1 - ty0)  # um pouco mais alto: no vídeo a tela é cortada em y ≈ 1796
+G["t5_aviso"] = [tx0, ty0, tx1 - tx0, ty1 - ty0]
 P5 = P2.copy(); mt3 = mt[..., None] / 255.0
 P5[ty0:ty1, tx0:tx1] = (P5[ty0:ty1, tx0:tx1] * (1 - mt3) + toast * mt3).astype(np.uint8)
 
@@ -186,5 +188,19 @@ grava("t7", P7); G["t7_fazer"] = [32, 845 - d, 272, 106]; G["t7_desloc"] = d
 
 for n, img in (("P1", P1), ("P2", P2), ("P3", P3), ("P4", P4), ("P5", P5), ("P6", P6), ("P7", P7)):
     grava(n, sistema(img), pasta=T)
+G["barra_cor"] = "#%02x%02x%02x" % tuple(int(v) for v in P2[150, 740][::-1])
+G["cursor_cor"] = "#%02x%02x%02x" % tuple(int(v) for v in p1[1700, 745][::-1])
+G["t1_texto"] = {"x": 136, "base": 169.5, "tam": 36}
+G["t1_anel_campo"] = [120, 118, 500, 82]; G["t1_anel_seta"] = [726, 1676, 100, 88]
+G["t2_anel_pontos"] = [770, 110, 50, 70]
+G["t4_anel_instalar"] = [24, G["t4_janela_y"] + round(155 * s), 250, round(92 * s)]
+# camadas para o Remotion (resolução dos prints; a composição escala para a tela de 720 px)
+import shutil
+os.makedirs("public/pharma-android", exist_ok=True)
+for n in os.listdir(K):
+    if n.endswith(".png"): shutil.copy(f"{K}/{n}", f"public/pharma-android/{n}")
+shutil.copy(f"{E}/fontes/roboto-latin-400-normal.woff", "public/pharma-android/roboto-400.woff")
+os.makedirs("src/pharma-android", exist_ok=True)
+json.dump(G, open("src/pharma-android/camadas.json", "w"), indent=1)
 json.dump(G, open(f"{K}/geometria.json", "w"), indent=1)
 print("ok", M3.round(3).tolist())
