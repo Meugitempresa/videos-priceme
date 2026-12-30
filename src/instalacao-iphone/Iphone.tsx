@@ -375,7 +375,8 @@ export const InstalacaoIphone: React.FC = () => {
       <Celular t={t} />
       <Legenda t={t} />
       <Encerramento t={t} />
-      <AbsoluteFill style={{ background: marca.azul, opacity: entrada }} />
+      {/* capa: o 1º quadro (miniatura do WhatsApp) mostra a logo da PriceMe sobre o azul dela, e some em 0,2 s */}
+      {entrada > 0 ? <Img src={staticFile("marca/capa-priceme.png")} style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: entrada }} /> : null}
       <Audio src={staticFile("iphone/narracao.wav")} />
     </AbsoluteFill>
   );
